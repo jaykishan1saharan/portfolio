@@ -2,381 +2,231 @@
 
 import { motion } from "framer-motion";
 import { Typewriter } from "react-simple-typewriter";
-import { FaGithub, FaLinkedin, FaTwitter, FaInstagram, FaFacebook } from "react-icons/fa";
+import {
+  FaGithub,
+  FaLinkedin,
+  FaTwitter,
+  FaInstagram,
+  FaFacebook,
+  FaReact,
+  FaJava,
+  FaDocker,
+  FaNodeJs,
+  FaPython,
+} from "react-icons/fa";
+import {
+  SiNextdotjs,
+  SiTailwindcss,
+  SiMongodb,
+  SiFirebase,
+  SiBlender,
+  SiFigma,
+  SiJavascript,
+  SiCplusplus,
+} from "react-icons/si";
 import ThreeModel from "./ThreeModel";
-import { FaReact, FaJava, FaDocker, FaNodeJs, FaPython } from "react-icons/fa";
-import { useEffect } from "react";
-import ParticlesBackground from "./ParticlesBackground";
 
-import { SiNextdotjs, SiTailwindcss, SiMongodb, SiFirebase, SiBlender, SiMysql, SiJavascript, SiFigma, SiThreedotjs, SiCplusplus, } from "react-icons/si";
+const socialLinks = [
+  {
+    label: "GitHub",
+    href: "https://github.com/jaykishan1saharan",
+    Icon: FaGithub,
+    className: "text-[var(--text)]",
+  },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/jaikishan-saharan-a67485327",
+    Icon: FaLinkedin,
+    className: "text-[#0A66C2]",
+  },
+  {
+    label: "Twitter",
+    href: "https://x.com/JaykishanS2903",
+    Icon: FaTwitter,
+    className: "text-[#1DA1F2]",
+  },
+  {
+    label: "Instagram",
+    href: "https://www.instagram.com/jaykishansaharan/?hl=en",
+    Icon: FaInstagram,
+    className: "text-pink-500",
+  },
+  {
+    label: "Facebook",
+    href: "https://www.facebook.com/manish.saharan.754703",
+    Icon: FaFacebook,
+    className: "text-[#1877F2]",
+  },
+];
 
+const orbitIcons = [
+  { Icon: FaReact, className: "left-1/2 top-0 -translate-x-1/2 text-cyan-400" },
+  { Icon: SiCplusplus, className: "bottom-0 left-1/2 -translate-x-1/2 text-blue-500" },
+  { Icon: SiTailwindcss, className: "left-0 top-1/2 -translate-y-1/2 text-cyan-500" },
+  { Icon: FaDocker, className: "right-0 top-1/2 -translate-y-1/2 text-blue-500" },
+];
 
 export default function Hero() {
+  return (
+    <section
+      id="home"
+      className="relative isolate flex min-h-screen flex-col items-center justify-center overflow-hidden bg-[var(--page-bg)] px-6 pb-20 pt-28 text-[var(--text)] transition-colors duration-300 lg:flex-row lg:justify-between lg:px-16"
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute right-[8%] top-1/4 h-72 w-72 rounded-full bg-cyan-400/10 blur-3xl"
+      />
 
-    useEffect(() => {
-        const glow = document.getElementById("cursor-glow");
+      <motion.div
+        initial={{ opacity: 0, x: -30 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ duration: 0.7 }}
+        className="relative z-10 max-w-2xl text-center lg:text-left"
+      >
+        <p className="mb-3 flex items-center justify-center gap-2 text-lg font-medium text-emerald-500 lg:justify-start">
+          <span className="wave text-2xl" aria-hidden="true">👋</span>
+          Hello, I&apos;m
+        </p>
 
-        const moveGlow = (e: MouseEvent) => {
-            if (glow) {
-                glow.style.left = `${e.clientX}px`;
-                glow.style.top = `${e.clientY}px`;
-            }
-        };
+        <h1 className="text-[var(--hero-name)] text-4xl font-extrabold leading-tight sm:text-5xl lg:text-7xl">
+          Jaykishan Saharan
+        </h1>
 
-        window.addEventListener("mousemove", moveGlow);
+        <h2 className="mt-4 text-xl font-semibold text-cyan-600 dark:text-cyan-400 sm:text-2xl">
+          <Typewriter
+            words={[
+              "Full Stack Developer",
+              "React Developer",
+              "Tech Enthusiast",
+            ]}
+            loop
+            cursor
+          />
+        </h2>
 
-        return () => {
-            window.removeEventListener("mousemove", moveGlow);
-        };
-    }, []);
+        <p className="mx-auto mt-5 max-w-xl text-base leading-7 text-[var(--muted)] sm:text-lg lg:mx-0">
+          I build modern, interactive web applications with thoughtful design
+          and useful experiences.
+        </p>
 
-    return (
-        <section
-            id="home"
-            className="
-  relative
-  min-h-screen
-  flex
-  flex-col
-  lg:flex-row
-  items-center
-  justify-between
-  px-6
-  md:px-10
-  lg:px-20
-  overflow-hidden
-  bg-gradient-to-br
-  from-black
-  via-[#081120]
-  to-[#142850]
-  "
-        >
-            <ParticlesBackground />
+        <div className="mt-7 flex flex-wrap justify-center gap-3 lg:justify-start">
+          <a
+            href="#contact"
+            className="rounded-xl bg-cyan-500 px-6 py-3 font-semibold text-slate-950 shadow-lg shadow-cyan-500/20 hover:-translate-y-0.5 hover:bg-cyan-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-500"
+          >
+            Contact me
+          </a>
 
-            <div id="cursor-glow" className="cursor-glow"></div>
+          <a
+            href="#projects"
+            className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-6 py-3 font-semibold text-[var(--text)] hover:-translate-y-0.5 hover:border-cyan-500/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-500"
+          >
+            View projects
+          </a>
+        </div>
 
-            {/* 🌟 LIGHT SPOT (ADD HERE) */}
-            <div className="absolute top-1/3 right-1/4 w-[400px] h-[400px] bg-cyan-500/10 blur-3xl rounded-full"></div>
-            {/* LEFT SIDE */}
-            <motion.div
-                initial={{ opacity: 0, x: -80 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 1 }}
-                className="
-max-w-[620px]
-z-20
-text-center
-lg:text-left
-mt-32
-lg:mt-10
-"
+        <div className="mt-7 flex justify-center gap-5 lg:justify-start">
+          {socialLinks.map(({ label, href, Icon, className }) => (
+            <a
+              key={label}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={label}
+              className={`${className} text-2xl transition hover:-translate-y-1 hover:scale-110`}
             >
+              <Icon />
+            </a>
+          ))}
+        </div>
 
-                <p className="text-green-400 text-lg md:text-xl mb-2 flex items-center gap-2">
-                    <span className="wave text-xl md:text-2xl">👋</span>
-                    Hello, I'm
-                </p>
-
-                {/* RGB NAME */}
-                <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold rgb-text leading-tight">
-                    Jaykishan Saharan
-                </h1>
-
-                {/* TYPING ROLE */}
-                <h2 className="text-cyan-400 text-xl md:text-2xl mt-3">
-                    <Typewriter
-                        words={[
-                            "Full Stack Developer",
-                            "React Developer",
-                            "Tech Enthusiast",
-                        ]}
-                        loop={true}
-                        cursor
-                    />
-                </h2>
-
-                <p className="mt-4 text-gray-400">
-                    I build modern and interactive web applications with great UI/UX.
-                </p>
-
-                {/* BUTTONS */}
-                <div className="mt-6 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-
-                    <motion.button
-                        whileHover={{
-                            scale: 1.08,
-                            y: -5,
-                        }}
-                        transition={{ type: "spring", stiffness: 300 }}
-                        className="bg-cyan-500 px-5 py-2 rounded-lg shadow-lg shadow-cyan-500/50 hover:shadow-cyan-400/80 transition"
-                    >
-                        Download CV
-                    </motion.button>
-
-                    <motion.button
-                        whileHover={{
-                            scale: 1.08,
-                            y: -5,
-                        }}
-                        transition={{ type: "spring", stiffness: 300 }}
-                        className="border border-white px-5 py-2 rounded-lg hover:bg-white hover:text-black transition"
-                    >
-                        Contact
-                    </motion.button>
-
-                </div>
-
-                {/* SOCIAL ICONS */}
-                <div className="flex gap-6 mt-6 text-2xl justify-center lg:justify-start flex-wrap">
-
-                    <a
-                        href="https://github.com/jaykishan1saharan"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="GitHub"
-                    >
-                        <FaGithub className="text-white hover:text-gray-300 hover:scale-125 transition cursor-pointer" />
-                    </a>
-
-                    <a
-                        href="https://www.linkedin.com/in/jaikishan-saharan-a67485327"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="LinkedIn"
-                    >
-                        <FaLinkedin className="text-[#0A66C2] hover:scale-125 transition cursor-pointer" />
-                    </a>
-
-                    <a
-                        href="https://x.com/JaykishanS2903"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="Twitter"
-                    >
-                        <FaTwitter className="text-[#1DA1F2] hover:scale-125 transition cursor-pointer" />
-                    </a>
-
-                    <a
-                        href="https://www.instagram.com/jaykishansaharan/?hl=en"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="Instagram"
-                    >
-                        <FaInstagram className="text-pink-500 hover:scale-125 transition cursor-pointer" />
-                    </a>
-
-                    <a
-                        href="https://www.facebook.com/manish.saharan.754703"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="Facebook"
-                    >
-                        <FaFacebook className="text-[#1877F2] hover:scale-125 transition cursor-pointer" />
-                    </a>
-
-                </div>
-
-                {/* STATS */}
-                <div className="flex flex-wrap justify-center lg:justify-start gap-6 mt-10">
-
-                    <motion.div
-                        whileHover={{
-                            y: -8,
-                            scale: 1.05,
-                        }}
-                        className="bg-white/5 border border-cyan-400/20 backdrop-blur-md px-6 py-4 rounded-2xl shadow-lg shadow-cyan-500/10"
-                    >
-                        <h2 className="text-cyan-400 text-3xl font-bold">10+</h2>
-                        <p className="text-gray-300 text-sm mt-1">Projects</p>
-                    </motion.div>
-
-                    <motion.div
-                        whileHover={{
-                            y: -8,
-                            scale: 1.05,
-                        }}
-                        className="bg-white/5 border border-cyan-400/20 backdrop-blur-md px-6 py-4 rounded-2xl shadow-lg shadow-cyan-500/10"
-                    >
-                        <h2 className="text-cyan-400 text-3xl font-bold">5+</h2>
-                        <p className="text-gray-300 text-sm mt-1">Technologies</p>
-                    </motion.div>
-
-                </div>
-            </motion.div>
-
-            {/* RIGHT SIDE */}
+        <div className="mt-10 flex justify-center gap-4 lg:justify-start">
+          {[
+            { value: "10+", label: "Projects" },
+            { value: "5+", label: "Technologies" },
+          ].map((stat) => (
             <div
-                className="
-relative
-w-full
-max-w-[620px]
-h-[620px]
-flex
-items-center
-justify-center
-z-20
-mt-16
-lg:mt-20
-"
+              key={stat.label}
+              className="min-w-32 rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-5 py-4 shadow-sm"
             >
-
-                {/* GLOW */}
-                <motion.div
-                    animate={{
-                        rotate: 360,
-                    }}
-                    transition={{
-                        repeat: Infinity,
-                        duration: 10,
-                        ease: "linear",
-                    }}
-                    className="absolute w-[420px] h-[420px] rounded-full blur-3xl opacity-40"
-                    style={{
-                        background:
-                            "conic-gradient(from 0deg, #00ffff, #8b5cf6, #ff00ff, #00ffff)",
-                    }}
-                ></motion.div>
-
-                {/* INNER ORBIT */}
-                <motion.div
-                    animate={{ rotate: 360 }}
-                    transition={{
-                        repeat: Infinity,
-                        duration: 18,
-                        ease: "linear",
-                    }}
-                    className="absolute w-[180px] h-[180px] md:w-[280px] md:h-[280px] lg:w-[340px] lg:h-[340px] rounded-full border border-cyan-400/30 border-dashed shadow-[0_0_40px_rgba(34,211,238,0.25)]"
-                >
-
-                    <div className="absolute top-0 left-1/2 -translate-x-1/2 text-cyan-400 text-4xl">
-                        <FaReact />
-                    </div>
-
-                    <div className="absolute bottom-0 left-1/2 -translate-x-1/2 text-blue-500 text-4xl">
-                        <SiCplusplus />
-                    </div>
-
-                    <div className="absolute left-0 top-1/2 -translate-y-1/2 text-cyan-300 text-4xl">
-                        <SiTailwindcss />
-                    </div>
-
-                    <div className="absolute right-0 top-1/2 -translate-y-1/2 text-blue-300 text-4xl">
-                        <FaDocker />
-                    </div>
-
-                </motion.div>
-
-                {/* MIDDLE ORBIT */}
-                <motion.div
-                    animate={{ rotate: -360 }}
-                    transition={{
-                        repeat: Infinity,
-                        duration: 28,
-                        ease: "linear",
-                    }}
-                    className="absolute w-[240px] h-[240px] md:w-[400px] md:h-[400px] lg:w-[500px] lg:h-[500px] rounded-full border border-purple-400/30 border-dashed shadow-[0_0_50px_rgba(168,85,247,0.25)]"
-                >
-
-                    <div className="absolute top-0 left-1/2 -translate-x-1/2 text-yellow-400 text-4xl">
-                        <FaPython />
-                    </div>
-
-                    <div className="absolute right-0 top-1/2 -translate-y-1/2 text-orange-400 text-4xl">
-                        <FaJava />
-                    </div>
-
-                    <div className="absolute bottom-0 left-1/2 -translate-x-1/2 text-white text-4xl">
-                        <SiNextdotjs />
-                    </div>
-
-                    <div className="absolute left-0 top-1/2 -translate-y-1/2 text-green-500 text-4xl">
-                        <SiMongodb />
-                    </div>
-
-                </motion.div>
-
-                {/* OUTER ORBIT */}
-                <motion.div
-                    animate={{ rotate: 360 }}
-                    transition={{
-                        repeat: Infinity,
-                        duration: 40,
-                        ease: "linear",
-                    }}
-                    className="absolute w-[320px] h-[320px] md:w-[500px] md:h-[500px] lg:w-[620px] lg:h-[620px] rounded-full border border-pink-400/30 border-dashed shadow-[0_0_60px_rgba(236,72,153,0.25)]"
-                >
-
-                    <div className="absolute top-0 left-1/2 -translate-x-1/2 text-yellow-300 text-4xl">
-                        <SiJavascript />
-                    </div>
-
-                    <div className="absolute top-20 right-10 text-orange-500 text-4xl">
-                        <SiBlender />
-                    </div>
-
-                    <div className="absolute right-0 top-1/2 -translate-y-1/2 text-white text-4xl">
-                        <FaGithub />
-                    </div>
-
-                    <div className="absolute bottom-20 right-10 text-green-500 text-4xl">
-                        <SiMongodb />
-                    </div>
-
-                    <div className="absolute bottom-0 left-1/2 -translate-x-1/2 text-pink-400 text-4xl">
-                        <SiFigma />
-                    </div>
-
-                    <div className="absolute bottom-20 left-10 text-cyan-400 text-4xl">
-                        <FaReact />
-                    </div>
-
-                    <div className="absolute left-0 top-1/2 -translate-y-1/2 text-yellow-400 text-4xl">
-                        <FaNodeJs />
-                    </div>
-
-                    <div className="absolute top-20 left-10 text-cyan-300 text-4xl">
-                        <SiFirebase />
-                    </div>
-
-                </motion.div>
-
-                {/* INNER LABEL */}
-                <div className="absolute top-[125px] left-1/2 -translate-x-1/2 text-center z-20">
-                    <p className="text-cyan-400 text-sm font-bold tracking-widest">
-                        1900 - 1950
-                    </p>
-                </div>
-
-                {/* MIDDLE LABEL */}
-                <div className="absolute top-[45px] left-1/2 -translate-x-1/2 text-center z-20">
-                    <p className="text-purple-400 text-sm font-bold tracking-widest">
-                        1950 - 2000
-                    </p>
-                </div>
-
-                {/* OUTER LABEL */}
-                <div className="absolute top-[-18px] left-1/2 -translate-x-1/2 text-center z-20">
-                    <p className="text-pink-400 text-sm font-bold tracking-widest">
-                        2000 - NOW
-                    </p>
-                </div>
-
-                {/* 3D MODEL */}
-                <ThreeModel />
-
-                {/* FLOATING ICONS */}
-
-
-                {/* FLOATING CARD */}
-                <div className="absolute bottom-0 bg-white/10 backdrop-blur-md px-4 py-2 rounded-xl text-sm">
-                    🚀 Available for Work
-                </div>
+              <p className="text-3xl font-bold text-cyan-600 dark:text-cyan-400">
+                {stat.value}
+              </p>
+              <p className="mt-1 text-sm text-[var(--muted)]">{stat.label}</p>
             </div>
+          ))}
+        </div>
+      </motion.div>
 
-            {/* SCROLL INDICATOR */}
-            <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-gray-400 animate-bounce">
-                ↓ Scroll
-            </div>
-        </section>
-    );
+      <div className="relative z-10 mt-14 flex h-[420px] w-full max-w-[560px] items-center justify-center sm:h-[560px] lg:mt-0">
+        <div
+          aria-hidden="true"
+          className="absolute h-64 w-64 rounded-full bg-cyan-400/10 blur-3xl sm:h-80 sm:w-80"
+        />
+
+        <motion.div
+          aria-hidden="true"
+          animate={{ rotate: 360 }}
+          transition={{ repeat: Infinity, duration: 35, ease: "linear" }}
+          className="absolute h-[300px] w-[300px] rounded-full border border-dashed border-cyan-500/30 sm:h-[460px] sm:w-[460px]"
+        >
+          {orbitIcons.map(({ Icon, className }, index) => (
+            <span
+              key={index}
+              className={`absolute text-3xl sm:text-4xl ${className}`}
+            >
+              <Icon />
+            </span>
+          ))}
+        </motion.div>
+
+        <motion.div
+          aria-hidden="true"
+          animate={{ rotate: -360 }}
+          transition={{ repeat: Infinity, duration: 55, ease: "linear" }}
+          className="absolute h-[380px] w-[380px] rounded-full border border-dashed border-purple-500/20 sm:h-[540px] sm:w-[540px]"
+        >
+          <span className="absolute right-8 top-10 text-3xl text-yellow-500">
+            <FaPython />
+          </span>
+          <span className="absolute bottom-8 left-12 text-3xl text-orange-500">
+            <FaJava />
+          </span>
+          <span className="absolute bottom-12 right-14 text-3xl text-pink-500">
+            <SiFigma />
+          </span>
+          <span className="absolute left-8 top-20 text-3xl text-green-500">
+            <SiMongodb />
+          </span>
+          <span className="absolute right-1/2 top-0 text-3xl text-cyan-500">
+            <SiNextdotjs />
+          </span>
+          <span className="absolute bottom-1/2 right-0 text-3xl text-amber-500">
+            <SiJavascript />
+          </span>
+          <span className="absolute left-1/2 top-2 text-3xl text-orange-500">
+            <SiBlender />
+          </span>
+          <span className="absolute bottom-0 left-1/3 text-3xl text-cyan-500">
+            <SiFirebase />
+          </span>
+        </motion.div>
+
+        <div className="relative z-10 h-[270px] w-[300px] sm:h-[400px] sm:w-[430px]">
+          <ThreeModel />
+        </div>
+
+        <div className="absolute bottom-1 rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-sm font-medium text-[var(--text)] shadow-md">
+          🚀 Available for work
+        </div>
+      </div>
+
+      <a
+        href="#about"
+        className="absolute bottom-5 left-1/2 hidden -translate-x-1/2 text-sm text-[var(--muted)] sm:block"
+      >
+        ↓ Scroll to explore
+      </a>
+    </section>
+  );
 }

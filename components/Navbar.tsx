@@ -1,40 +1,54 @@
 "use client";
 
-import { motion, AnimatePresence } from "framer-motion";
-import { useState, useEffect } from "react";
-import { Menu, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { Menu, Moon, Sun, X } from "lucide-react";
 import emailjs from "@emailjs/browser";
 
 const navItems = ["About", "Skills", "Projects", "Services", "Contact"];
 
 export default function Navbar() {
   const [openModal, setOpenModal] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [lightMode, setLightMode] = useState(false);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
+
   useEffect(() => {
+    const savedTheme = localStorage.getItem("portfolio-theme");
+    const isLight = savedTheme === "light";
 
-    if (menuOpen) {
-      document.body.style.overflow = "hidden";
-    }
+    setLightMode(isLight);
+    document.documentElement.dataset.theme = isLight ? "light" : "dark";
+  }, []);
 
-    else {
-      document.body.style.overflow = "auto";
-    }
+  useEffect(() => {
+    document.body.style.overflow = menuOpen || openModal ? "hidden" : "";
 
-  }, [menuOpen]);
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [menuOpen, openModal]);
 
-  const sendEmail = async () => {
+  function toggleTheme() {
+    const nextTheme = lightMode ? "dark" : "light";
 
-    if (!name || !email || !message) {
-      alert("Please fill all fields!");
+    setLightMode(nextTheme === "light");
+    document.documentElement.dataset.theme = nextTheme;
+    localStorage.setItem("portfolio-theme", nextTheme);
+  }
+
+  async function sendEmail(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+
+    if (!name.trim() || !email.trim() || !message.trim()) {
+      alert("Please fill in all fields.");
       return;
     }
 
     try {
-
       setLoading(true);
 
       await emailjs.send(
@@ -43,372 +57,215 @@ export default function Navbar() {
         {
           user_name: name,
           user_email: email,
-          message: message,
+          message,
         },
         "4zoWtejhtyA4NX2h2"
       );
 
-      alert("Message Sent Successfully 🚀");
-
+      alert("Message sent successfully!");
       setName("");
       setEmail("");
       setMessage("");
-
       setOpenModal(false);
-
     } catch (error) {
-
-      console.log(error);
-
-      alert("Something went wrong!");
-
+      console.error("EmailJS submission failed:", error);
+      alert("The message could not be sent. Please try again.");
     } finally {
-
       setLoading(false);
-
     }
-  };
+  }
+
+  function openContactForm() {
+    setMenuOpen(false);
+    setOpenModal(true);
+  }
+
+  const themeButton = (
+    <button
+      type="button"
+      onClick={toggleTheme}
+      aria-label={lightMode ? "Switch to dark mode" : "Switch to light mode"}
+      title={lightMode ? "Switch to dark mode" : "Switch to light mode"}
+      className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-cyan-600 hover:border-cyan-500 hover:bg-cyan-500/10 dark:text-cyan-400"
+    >
+      {lightMode ? <Moon size={20} /> : <Sun size={20} />}
+    </button>
+  );
 
   return (
     <>
-      <nav className="
-fixed
-top-0
-left-0
-w-full
-z-50
-backdrop-blur-xl
-bg-black/30
-border-b
-border-cyan-500/10
-">
-
-        <div className="
-max-w-7xl
-mx-auto
-flex
-items-center
-justify-between
-px-4
-sm:px-6
-lg:px-8
-py-4
-">
-
-          {/* LOGO */}
-          <a href="#home">
-            <motion.h1
-              whileHover={{ scale: 1.1 }}
-              className="
-  text-4xl
-  font-extrabold
-  tracking-wide
-  inline-block
-  "
-            ><span
-              className="
-    bg-gradient-to-r
-    from-cyan-400
-    via-blue-500
-    to-purple-500
-    bg-clip-text
-    text-transparent
-    animate-rgb
-    "
-            >
-                Portfolio
-              </span>
-            </motion.h1>
+      <nav className="fixed inset-x-0 top-0 z-50 border-b border-[var(--border)] bg-[var(--page-bg)]/90 text-[var(--text)] shadow-sm backdrop-blur-xl">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+          <a href="#home" aria-label="Go to home">
+            <span className="rgb-text text-3xl font-extrabold tracking-tight sm:text-4xl">
+              Portfolio
+            </span>
           </a>
 
-          {/* NAV ITEMS */}
-          <ul
-            className="
-hidden
-md:flex
-gap-10
-text-gray-300
-items-center
-"
-          >
-
-            {navItems.map((item, index) => (
-              <li key={index} className="relative cursor-pointer group">
-
+          <ul className="hidden items-center gap-7 text-sm font-medium md:flex lg:gap-9 lg:text-base">
+            {navItems.map((item) => (
+              <li key={item}>
                 <a
                   href={`#${item.toLowerCase()}`}
-                  className="block"
+                  className="text-[var(--muted)] transition hover:text-cyan-600 dark:hover:text-cyan-400"
                 >
-                  <motion.span
-                    whileHover={{ y: -2 }}
-                    className="inline-block"
-                  >
-                    {item}
-                  </motion.span>
-
-                  {/* UNDERLINE */}
-                  <span className="absolute left-0 -bottom-1 w-0 h-[2px] bg-cyan-400 transition-all duration-300 group-hover:w-full"></span>
+                  {item}
                 </a>
-
               </li>
             ))}
-
           </ul>
 
-          <button
-            onClick={() =>
-              setMenuOpen(!menuOpen)
-            }
-            className="
-md:hidden
-text-white
-z-[100]
-"
-          >
-            {
-              menuOpen ? (
-                <X size={32} />
-              ) : (
-                <Menu size={32} />
-              )
-            }
-          </button>
+          <div className="hidden items-center gap-4 md:flex">
+            {themeButton}
+            <button
+              type="button"
+              onClick={() => setOpenModal(true)}
+              className="rounded-xl bg-cyan-500 px-5 py-3 font-semibold text-slate-950 hover:bg-cyan-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-500"
+            >
+              Let&apos;s talk
+            </button>
+          </div>
 
-          {/* BUTTON */}
-          <motion.button
-            onClick={() => setOpenModal(true)}
-            whileHover={{
-              scale: 1.05,
-              boxShadow: "0px 0px 20px rgba(34,211,238,0.6)",
-            }}
-            className="
-hidden
-md:block
-bg-cyan-500
-text-black
-px-5
-py-2
-rounded-xl
-font-medium
-"
-          >
-            Let's Talk
-          </motion.button>
-
+          <div className="flex items-center gap-3 md:hidden">
+            {themeButton}
+            <button
+              type="button"
+              onClick={() => setMenuOpen((current) => !current)}
+              aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text)]"
+            >
+              {menuOpen ? <X size={22} /> : <Menu size={22} />}
+            </button>
+          </div>
         </div>
 
         <AnimatePresence>
-
           {menuOpen && (
-
-            <>
-
-              <motion.div
-
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-
-                onClick={() =>
-                  setMenuOpen(false)
-                }
-
-                className="
-fixed
-inset-0
-bg-black/60
-backdrop-blur-sm
-z-40
-"
-              />
-
-              <motion.div
-
-                initial={{
-                  x: "100%"
-                }}
-
-                animate={{
-                  x: 0
-                }}
-
-                exit={{
-                  x: "100%"
-                }}
-
-                transition={{
-                  duration: 0.3
-                }}
-
-                className="
-fixed
-top-0
-right-0
-h-screen
-w-[80%]
-max-w-[320px]
-bg-[#020617]
-border-l
-border-cyan-500/20
-z-50
-flex
-flex-col
-gap-8
-pt-28
-px-8
-"
-              >
-
-                {navItems.map((item, index) => (
-
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={{ opacity: 0, height: 0 }}
+              className="overflow-hidden border-t border-[var(--border)] bg-[var(--surface)] md:hidden"
+            >
+              <div className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-4 sm:px-6">
+                {navItems.map((item) => (
                   <a
-                    key={index}
+                    key={item}
                     href={`#${item.toLowerCase()}`}
-
-                    onClick={() =>
-                      setMenuOpen(false)
-                    }
-
-                    className="
-text-white
-text-xl
-hover:text-cyan-400
-transition
-"
+                    onClick={() => setMenuOpen(false)}
+                    className="rounded-lg px-3 py-3 font-medium text-[var(--text)] hover:bg-[var(--surface-raised)]"
                   >
                     {item}
                   </a>
-
                 ))}
 
                 <button
-                  onClick={() => {
-                    setMenuOpen(false);
-                    setOpenModal(true);
-                  }}
-
-                  className="
-mt-4
-bg-cyan-500
-text-black
-px-5
-py-3
-rounded-xl
-font-medium
-"
+                  type="button"
+                  onClick={openContactForm}
+                  className="mt-2 rounded-xl bg-cyan-500 px-5 py-3 text-left font-semibold text-slate-950 hover:bg-cyan-400"
                 >
-                  Let's Talk
+                  Let&apos;s talk
                 </button>
-
-              </motion.div>
-
-            </>
-
+              </div>
+            </motion.div>
           )}
-
         </AnimatePresence>
-
       </nav>
 
       <AnimatePresence>
-
         {openModal && (
-
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-black/70 backdrop-blur-md flex items-center justify-center z-[999]"
+            onMouseDown={(event) => {
+              if (event.target === event.currentTarget) setOpenModal(false);
+            }}
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm"
           >
-
-            {/* MODAL BOX */}
             <motion.div
-              initial={{ scale: 0.7, opacity: 0, y: 100 }}
-              animate={{ scale: 1, opacity: 1, y: 0 }}
-              exit={{ scale: 0.7, opacity: 0, y: 100 }}
-              transition={{
-                type: "spring",
-                stiffness: 120,
-              }}
-              className="relative w-[90%] max-w-lg bg-[#0f172a]/90 border border-cyan-400/20 rounded-3xl p-8 shadow-[0_0_60px_rgba(34,211,238,0.2)] overflow-hidden"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="contact-form-title"
+              initial={{ opacity: 0, y: 18, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 12, scale: 0.98 }}
+              className="w-full max-w-lg rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-6 text-[var(--text)] shadow-2xl sm:p-8"
             >
-
-              {/* TITLE */}
-              <h2 className="text-4xl font-bold text-center mb-3">
-                <span className="text-white">Let's</span>{" "}
-                <span className="text-cyan-400">Talk</span>
-              </h2>
-
-              <p className="text-gray-400 text-center mb-8">
-                Let’s build something futuristic together 🚀
-              </p>
-
-              {/* FORM */}
-              <div>
-
-                {/* HEADER */}
-                <div className="flex items-center justify-between mb-6">
-
-                  <h2 className="text-3xl font-bold text-white">
-                    Let's <span className="text-cyan-400">Talk</span>
+              <div className="mb-6 flex items-start justify-between gap-4">
+                <div>
+                  <p className="text-sm font-semibold uppercase tracking-widest text-cyan-600 dark:text-cyan-400">
+                    Get in touch
+                  </p>
+                  <h2 id="contact-form-title" className="mt-2 text-3xl font-bold">
+                    Let&apos;s talk
                   </h2>
-
-                  <button
-                    onClick={() => setOpenModal(false)}
-                    className="text-white/60 hover:text-cyan-400 text-2xl"
-                  >
-                    ✕
-                  </button>
-
                 </div>
 
-                {/* NAME */}
-                <input
-                  type="text"
-                  placeholder="Your Name"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  className="w-full mb-4 px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white outline-none focus:border-cyan-400"
-                />
-
-                {/* EMAIL */}
-                <input
-                  type="email"
-                  placeholder="Your Email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className="w-full mb-4 px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white outline-none focus:border-cyan-400"
-                />
-
-                {/* MESSAGE */}
-                <textarea
-                  rows={5}
-                  placeholder="Your Message"
-                  value={message}
-                  onChange={(e) => setMessage(e.target.value)}
-                  className="w-full mb-6 px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white outline-none focus:border-cyan-400 resize-none"
-                />
-
-                {/* SEND BUTTON */}
-                <motion.button
-                  whileHover={{
-                    scale: 1.02,
-                    boxShadow: "0 0 25px rgba(34,211,238,0.5)"
-                  }}
-                  whileTap={{ scale: 0.98 }}
-                  onClick={sendEmail}
-                  className="w-full bg-cyan-500 text-black py-4 rounded-2xl font-bold text-lg"
+                <button
+                  type="button"
+                  onClick={() => setOpenModal(false)}
+                  aria-label="Close contact form"
+                  className="rounded-lg px-3 py-2 text-[var(--muted)] hover:bg-[var(--surface-raised)] hover:text-[var(--text)]"
                 >
-                  {loading ? "Sending..." : "Send Message 🚀"}
-                </motion.button>
-
+                  ✕
+                </button>
               </div>
 
-            </motion.div>
+              <p className="mb-6 leading-7 text-[var(--muted)]">
+                Share a little about your project or message.
+              </p>
 
+              <form onSubmit={sendEmail} className="space-y-4">
+                <label className="block">
+                  <span className="mb-2 block text-sm font-medium">Your name</span>
+                  <input
+                    type="text"
+                    autoComplete="name"
+                    value={name}
+                    onChange={(event) => setName(event.target.value)}
+                    className="w-full rounded-xl border border-[var(--border)] bg-[var(--page-bg)] px-4 py-3 text-[var(--text)] outline-none placeholder:text-[var(--muted)] focus:border-cyan-500"
+                    placeholder="Name"
+                    required
+                  />
+                </label>
+
+                <label className="block">
+                  <span className="mb-2 block text-sm font-medium">Email</span>
+                  <input
+                    type="email"
+                    autoComplete="email"
+                    value={email}
+                    onChange={(event) => setEmail(event.target.value)}
+                    className="w-full rounded-xl border border-[var(--border)] bg-[var(--page-bg)] px-4 py-3 text-[var(--text)] outline-none placeholder:text-[var(--muted)] focus:border-cyan-500"
+                    placeholder="you@example.com"
+                    required
+                  />
+                </label>
+
+                <label className="block">
+                  <span className="mb-2 block text-sm font-medium">Message</span>
+                  <textarea
+                    rows={5}
+                    value={message}
+                    onChange={(event) => setMessage(event.target.value)}
+                    className="w-full resize-y rounded-xl border border-[var(--border)] bg-[var(--page-bg)] px-4 py-3 text-[var(--text)] outline-none placeholder:text-[var(--muted)] focus:border-cyan-500"
+                    placeholder="Tell me what you have in mind..."
+                    required
+                  />
+                </label>
+
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="w-full rounded-xl bg-cyan-500 px-5 py-3 font-bold text-slate-950 hover:bg-cyan-400 disabled:cursor-wait disabled:opacity-60"
+                >
+                  {loading ? "Sending..." : "Send message"}
+                </button>
+              </form>
+            </motion.div>
           </motion.div>
         )}
-
       </AnimatePresence>
     </>
   );

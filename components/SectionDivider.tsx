@@ -1,36 +1,34 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 export default function SectionDivider() {
-    return (
-        <div className="relative flex items-center justify-center py-10 bg-transparent overflow-hidden">
-            <div className="absolute inset-0 bg-black -z-10" />
+  const reduceMotion = useReducedMotion();
 
-            {/* Left Line */}
-            <div className="h-[1px] w-1/3 bg-gradient-to-r from-transparent via-cyan-400 to-transparent opacity-40" />
+  return (
+    <div
+      aria-hidden="true"
+      className="relative flex items-center justify-center overflow-hidden bg-[var(--page-bg)] py-10"
+    >
+      <div className="h-px w-1/3 bg-gradient-to-r from-transparent via-cyan-500/40 to-transparent" />
 
-            {/* Center Glow Dot */}
-            <motion.div
-                animate={{
-                    scale: [1, 1.3, 1],
-                    opacity: [0.7, 1, 0.7],
-                }}
-                transition={{
-                    duration: 2,
-                    repeat: Infinity,
-                }}
-                className="relative mx-4"
-            >
-                <div className="w-3 h-3 rounded-full bg-cyan-400 shadow-[0_0_20px_#22d3ee]" />
+      <motion.div
+        animate={
+          reduceMotion
+            ? undefined
+            : {
+                scale: [1, 1.2, 1],
+                opacity: [0.65, 1, 0.65],
+              }
+        }
+        transition={{
+          duration: 2,
+          repeat: Infinity,
+        }}
+        className="relative mx-4 h-3 w-3 rounded-full bg-cyan-500 shadow-[0_0_18px_rgba(6,182,212,0.55)]"
+      />
 
-                {/* Glow */}
-                <div className="absolute inset-0 blur-xl bg-cyan-400 opacity-40 rounded-full" />
-            </motion.div>
-
-            {/* Right Line */}
-            <div className="h-[1px] w-1/3 bg-gradient-to-r from-transparent via-purple-400 to-transparent opacity-40" />
-
-        </div>
-    );
+      <div className="h-px w-1/3 bg-gradient-to-r from-transparent via-purple-500/35 to-transparent" />
+    </div>
+  );
 }

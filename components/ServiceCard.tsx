@@ -1,115 +1,53 @@
 type Props = {
-  service: any;
+  service: {
+    icon: React.ReactNode;
+    title: string;
+    description: string;
+    features?: string[];
+  };
   onClick: () => void;
 };
 
-export default function ServiceCard({
-  service,
-  onClick,
-}: Props) {
-
+export default function ServiceCard({ service, onClick }: Props) {
   return (
-
-    <div
-      onClick={onClick}
-      className="
-group
-relative
-overflow-hidden
-rounded-3xl
-border border-cyan-500/10
-bg-gradient-to-br
-from-[#08111f]
-via-[#0b1020]
-to-[#12112a]
-backdrop-blur-xl
-p-5 sm:p-8
-hover:border-cyan-400
-transition-all
-duration-500
-hover:-translate-y-2
-hover:shadow-[0_0_40px_rgba(34,211,238,0.2)]
-"
-    >
-
+    <article className="group relative overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-lg shadow-slate-900/5 transition duration-300 hover:-translate-y-1 hover:border-cyan-500/50 hover:shadow-xl hover:shadow-cyan-900/10 sm:p-8">
       <div
-        className="
-absolute
-inset-0
-bg-gradient-to-br
-from-cyan-500/10
-to-purple-500/10
-opacity-0
-group-hover:opacity-100
-transition
-"
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-16 -top-20 h-48 w-48 rounded-full bg-cyan-400/10 blur-3xl transition group-hover:bg-cyan-400/20"
       />
 
-      <div className="relative z-10">
-
-        <div
-          className="
-text-4xl
-sm:text-5xl
-mb-4
-animate-bounce
-"
-        >
+      <div className="relative">
+        <div className="mb-5 text-4xl text-cyan-600 dark:text-cyan-400 sm:text-5xl">
           {service.icon}
         </div>
 
-        <h3 className="
-text-xl
-sm:text-2xl
-font-bold
-text-white
-leading-tight
-">
+        <h3 className="text-xl font-bold leading-tight text-[var(--text)] sm:text-2xl">
           {service.title}
         </h3>
 
-        <p className="text-gray-400 mt-4">
+        <p className="mt-3 leading-7 text-[var(--muted)]">
           {service.description}
         </p>
 
-        <ul className="mt-6 space-y-2">
-
-          {(service.features || []).map(
-            (item: string) => (
-
-              <li
-                key={item}
-                className="text-cyan-300"
-              >
-                ✓ {item}
+        {service.features && service.features.length > 0 && (
+          <ul className="mt-5 space-y-2">
+            {service.features.map((feature) => (
+              <li key={feature} className="text-sm text-[var(--text)]">
+                <span className="mr-2 text-cyan-600 dark:text-cyan-400">✓</span>
+                {feature}
               </li>
-
-            )
-          )}
-
-        </ul>
+            ))}
+          </ul>
+        )}
 
         <button
-          className="
-mt-6
-w-full
-sm:w-auto
-px-5
-py-3
-rounded-xl
-bg-cyan-500
-text-black
-font-semibold
-hover:scale-105
-transition
-"
+          type="button"
+          onClick={onClick}
+          className="mt-7 inline-flex items-center justify-center rounded-xl bg-cyan-500 px-5 py-3 font-semibold text-slate-950 hover:bg-cyan-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-500"
         >
-          View Details →
+          View details <span className="ml-2" aria-hidden="true">→</span>
         </button>
-
       </div>
-
-    </div>
-
+    </article>
   );
 }

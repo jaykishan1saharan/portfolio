@@ -6,17 +6,27 @@ import { initParticlesEngine } from "@tsparticles/react";
 import { loadFull } from "tsparticles";
 
 export default function ParticlesBackground() {
-  const [init, setInit] = useState(false);
+  const [initialized, setInitialized] = useState(false);
 
   useEffect(() => {
+    let active = true;
+
     initParticlesEngine(async (engine) => {
       await loadFull(engine);
     }).then(() => {
-      setInit(true);
+      if (active) {
+        setInitialized(true);
+      }
     });
+
+    return () => {
+      active = false;
+    };
   }, []);
 
-  if (!init) return null;
+  if (!initialized) {
+    return null;
+  }
 
   return (
     <Particles
@@ -24,56 +34,52 @@ export default function ParticlesBackground() {
       options={{
         fullScreen: {
           enable: true,
-          zIndex: 1,
+          zIndex: 0,
         },
-
+        detectRetina: true,
+        fpsLimit: 45,
         particles: {
           number: {
-            value: 45,
+            value: 38,
             density: {
               enable: true,
             },
           },
-
           color: {
             value: "#22d3ee",
           },
-
           size: {
-            value: { min: 1, max: 3 },
+            value: {
+              min: 1,
+              max: 2,
+            },
           },
-
           opacity: {
-            value: 0.18,
+            value: {
+              min: 0.08,
+              max: 0.22,
+            },
           },
-
           move: {
             enable: true,
-            speed: 0.6,
+            speed: 0.35,
           },
-
           links: {
             enable: true,
             color: "#22d3ee",
-            distance: 140,
-            opacity: 0.08,
+            distance: 150,
+            opacity: 0.12,
             width: 1,
           },
         },
-
         interactivity: {
+          detectsOn: "window",
           events: {
             onHover: {
-              enable: true,
-              mode: "grab",
+              enable: false,
             },
-          },
-          modes: {
-            grab: {
-              distance: 140,
-              links: {
-                opacity: 0.2,
-              },
+            onClick: {
+              enable: false,
             },
           },
         },

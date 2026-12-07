@@ -1,341 +1,173 @@
 "use client";
 
-import { useState } from "react";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 
 type ProjectProps = {
-  project: any;
+  project: {
+    title: string;
+    description: string;
+    tech: string[];
+    features: string[];
+    github: string;
+    demo: string;
+    images: string[];
+  };
   number: number;
 };
 
-export default function ProjectCard({
-  project,
-  number,
-}: ProjectProps) {
-
+export default function ProjectCard({ project, number }: ProjectProps) {
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const galleryRef = useRef<HTMLDivElement>(null);
 
   return (
-    <section
-      className="
-max-w-7xl
-mx-auto
-py-12
-px-4
-sm:px-6
-lg:px-8
-rounded-3xl
-border
-border-cyan-500/10
-bg-gradient-to-br
-from-[#060b16]
-via-[#0b1020]
-to-[#130d2f]
-backdrop-blur-xl
-shadow-[0_0_60px_rgba(34,211,238,0.12)]
-text-white
-overflow-hidden
-">
-
-      {/* Heading */}
-      <p className="text-cyan-400 font-semibold mb-2">
-        PROJECT {number.toString().padStart(2, "0")}
+    <article className="mx-auto max-w-7xl overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-xl shadow-slate-900/5 transition-colors duration-300 sm:p-10 lg:p-12">
+      <p className="mb-3 text-sm font-bold uppercase tracking-[0.18em] text-cyan-600 dark:text-cyan-400">
+        Project {number.toString().padStart(2, "0")}
       </p>
 
-      <h2 className="
-text-3xl
-sm:text-4xl
-lg:text-5xl
-font-bold
-mb-6
-leading-tight
-">
+      <h3 className="mb-5 text-3xl font-bold leading-tight text-[var(--text)] sm:text-4xl lg:text-5xl">
         {project.title}
-      </h2>
+      </h3>
 
-      {/* Description */}
-      <p className="
-text-gray-400
-text-base
-sm:text-lg
-max-w-4xl
-leading-relaxed
-">
+      <p className="max-w-4xl text-base leading-7 text-[var(--muted)] sm:text-lg">
         {project.description}
       </p>
 
-      {/* Tech Stack */}
-      <div className="flex flex-wrap gap-3 mt-8">
-        {project.tech.map((item: string) => (
+      <div className="mt-7 flex flex-wrap gap-2.5">
+        {project.tech.map((item) => (
           <span
             key={item}
-            className="
-              px-4
-              py-2
-              rounded-full
-              border
-              border-cyan-500/20
-              bg-cyan-500/10
-              text-cyan-300
-            "
+            className="rounded-full border border-cyan-600/20 bg-cyan-500/10 px-4 py-2 text-sm font-medium text-cyan-700 dark:border-cyan-400/20 dark:text-cyan-300"
           >
             {item}
           </span>
         ))}
       </div>
 
-      {/* Stats */}
-      <div className="
-flex
-flex-wrap
-gap-8
-mt-10
-">
-
-        <div>
-          <p className="text-cyan-400 text-3xl font-bold">
-            5+
-          </p>
-          <p className="text-gray-400">
-            Features
-          </p>
-        </div>
-
-        <div>
-          <p className="text-cyan-400 text-3xl font-bold">
-            100%
-          </p>
-          <p className="text-gray-400">
-            Responsive
-          </p>
-        </div>
-
-        <div>
-          <p className="text-cyan-400 text-3xl font-bold">
-            Full Stack
-          </p>
-          <p className="text-gray-400">
-            Architecture
-          </p>
-        </div>
-
-      </div>
-
-      {/* Features */}
-      <ul className="grid md:grid-cols-2 gap-4 mt-10">
-        {project.features.map((feature: string) => (
-          <li
-            key={feature}
-            className="
-              bg-white/5
-              border
-              border-white/10
-              rounded-xl
-              px-4
-              py-3
-            "
-          >
-            ✓ {feature}
-          </li>
+      <div className="mt-9 flex flex-wrap gap-x-10 gap-y-5">
+        {[
+          ["5+", "Features"],
+          ["100%", "Responsive"],
+          ["Full Stack", "Architecture"],
+        ].map(([value, label]) => (
+          <div key={label}>
+            <p className="text-2xl font-bold text-cyan-600 dark:text-cyan-400 sm:text-3xl">
+              {value}
+            </p>
+            <p className="mt-1 text-sm text-[var(--muted)]">{label}</p>
+          </div>
         ))}
-      </ul>
-
-      {/* Buttons */}
-      <div className="
-flex
-flex-col
-sm:flex-row
-gap-4
-mt-10
-">
-
-        <a
-          href={project.github}
-          target="_blank"
-          className="
-w-full
-sm:w-auto
-text-center
-px-8
-py-3
-rounded-2xl
-bg-cyan-500
-text-black
-font-bold
-hover:scale-105
-transition
-"
-        >
-          GitHub
-        </a>
-
-        <a
-          href={project.demo}
-          target="_blank"
-          className="
-w-full
-sm:w-auto
-text-center
-px-8
-py-3
-rounded-2xl
-border
-border-cyan-500
-text-cyan-300
-hover:bg-cyan-500/10
-"
-        >
-          Live Demo
-        </a>
-
       </div>
 
-      {/* Gallery */}
-      <div className="mt-14 relative">
-
-        <h3 className="text-2xl font-semibold text-white mb-6">
-          Project Screenshots
-        </h3>
-
-        {/* LEFT BUTTON */}
-
-        <button
-          onClick={() =>
-            galleryRef.current?.scrollBy({
-              left: -500,
-              behavior: "smooth",
-            })
-          }
-          className="
-          hidden
-sm:flex
-      absolute
-      left-2
-      top-1/2
-      -translate-y-1/2
-      z-20
-      w-12
-      h-12
-      rounded-full
-      bg-black/70
-      text-white
-    "
-        >
-          ❮
-        </button>
-
-        {/* RIGHT BUTTON */}
-
-        <button
-          onClick={() =>
-            galleryRef.current?.scrollBy({
-              left: 500,
-              behavior: "smooth",
-            })
-          }
-          className="
-          hidden
-sm:flex
-      absolute
-      right-2
-      top-1/2
-      -translate-y-1/2
-      z-20
-      w-12
-      h-12
-      rounded-full
-      bg-black/70
-      text-white
-    "
-        >
-          ❯
-        </button>
-
-        <div ref={galleryRef} className="flex gap-6 overflow-x-auto pb-4 snap-x snap-mandatory scrollbar-thin scrollbar-thumb-cyan-500/30">
-
-          {project.images.map((image: string) => (
-
-            <div key={image} className="
-min-w-[260px]
-sm:min-w-[340px]
-lg:min-w-[450px]
-h-[180px]
-sm:h-[220px]
-lg:h-[260px]
-rounded-2xl
-overflow-hidden
-border
-border-cyan-500/20
-bg-white/5
-snap-center
-hover:scale-[1.02]
-transition-all
-duration-300
-">
-
-              <img
-                src={image}
-                alt=""
-                onClick={() => setSelectedImage(image)}
-                className="w-full h-full object-cover cursor-pointer hover:scale-105 transition-all duration-300" />
-
-            </div>
-
+      {project.features?.length > 0 && (
+        <ul className="mt-9 grid gap-3 md:grid-cols-2">
+          {project.features.map((feature) => (
+            <li
+              key={feature}
+              className="rounded-xl border border-[var(--border)] bg-[var(--surface-raised)] px-4 py-3 text-[var(--text)]"
+            >
+              <span className="mr-2 text-cyan-600 dark:text-cyan-400">✓</span>
+              {feature}
+            </li>
           ))}
+        </ul>
+      )}
 
-        </div>
+      <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+        {project.github && (
+          <a
+            href={project.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-xl bg-cyan-500 px-6 py-3 text-center font-semibold text-slate-950 hover:-translate-y-0.5 hover:bg-cyan-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-500"
+          >
+            GitHub
+          </a>
+        )}
 
+        {project.demo && (
+          <a
+            href={project.demo}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-xl border border-cyan-600/50 px-6 py-3 text-center font-semibold text-cyan-700 hover:bg-cyan-500/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-500 dark:text-cyan-300"
+          >
+            Live demo
+          </a>
+        )}
       </div>
 
-      {selectedImage && (
+      {project.images?.length > 0 && (
+        <div className="relative mt-12">
+          <h4 className="mb-5 text-xl font-bold text-[var(--text)] sm:text-2xl">
+            Project screenshots
+          </h4>
 
-        <div
-          className="fixed inset-0 z-[999] bg-black/90 flex items-center justify-center p-10"
+          <button
+            type="button"
+            aria-label="Scroll screenshots left"
+            onClick={() =>
+              galleryRef.current?.scrollBy({
+                left: -450,
+                behavior: "smooth",
+              })
+            }
+            className="absolute left-2 top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] shadow-md hover:border-cyan-500 sm:flex"
+          >
+            ‹
+          </button>
+
+          <button
+            type="button"
+            aria-label="Scroll screenshots right"
+            onClick={() =>
+              galleryRef.current?.scrollBy({
+                left: 450,
+                behavior: "smooth",
+              })
+            }
+            className="absolute right-2 top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] shadow-md hover:border-cyan-500 sm:flex"
+          >
+            ›
+          </button>
+
+          <div
+            ref={galleryRef}
+            className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4"
+          >
+            {project.images.map((image) => (
+              <button
+                key={image}
+                type="button"
+                onClick={() => setSelectedImage(image)}
+                className="h-48 min-w-[260px] snap-center overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface-raised)] sm:h-56 sm:min-w-[340px] lg:h-64 lg:min-w-[450px]"
+                aria-label="View larger project screenshot"
+              >
+                <img
+                  src={image}
+                  alt={`${project.title} screenshot`}
+                  className="h-full w-full object-cover transition duration-300 hover:scale-[1.03]"
+                />
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {selectedImage && (
+        <button
+          type="button"
+          aria-label="Close enlarged screenshot"
           onClick={() => setSelectedImage(null)}
+          className="fixed inset-0 z-[999] flex items-center justify-center bg-slate-950/90 p-5 sm:p-10"
         >
-
           <img
             src={selectedImage}
-            alt=""
-            className="max-w-[90vw] max-h-[90vh] rounded-2xl"
+            alt={`${project.title} enlarged screenshot`}
+            className="max-h-[90vh] max-w-[95vw] rounded-2xl object-contain shadow-2xl"
           />
-
-        </div>
-
+        </button>
       )}
-
-      {selectedImage && (
-
-        <div
-          onClick={() =>
-            setSelectedImage(null)
-          }
-          className="
-      fixed
-      inset-0
-      z-[999]
-      bg-black/90
-      flex
-      items-center
-      justify-center
-    "
-        >
-
-          <img
-            src={selectedImage}
-            alt=""
-            className="
-        max-w-[90vw]
-        max-h-[90vh]
-        rounded-2xl
-      "
-          />
-
-        </div>
-
-      )}
-
-    </section>
+    </article>
   );
 }
