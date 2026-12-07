@@ -11,7 +11,7 @@ export default function Services() {
   return (
     <section
       id="services"
-      className="bg-[var(--page-bg)] px-4 py-20 text-[var(--text)] transition-colors duration-300 sm:px-6 sm:py-24 lg:px-8 lg:py-28"
+      className="bg-[var(--page-bg)] px-4 pt-8 pb-14 text-[var(--text)] transition-colors duration-300 sm:px-6 sm:pt-10 sm:pb-16 lg:px-8 lg:pt-12 lg:pb-20"
     >
       <div className="mx-auto max-w-7xl">
         <div className="mb-12 text-center sm:mb-16">

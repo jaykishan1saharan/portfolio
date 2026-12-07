@@ -5,7 +5,7 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="min-h-screen bg-[var(--page-bg)] px-4 py-20 text-[var(--text)] transition-colors duration-300 sm:px-6 sm:py-24 lg:px-8 lg:py-28"
+      className="bg-[var(--page-bg)] px-4 pt-8 pb-16 text-[var(--text)] transition-colors duration-300 sm:px-6 sm:pt-10 sm:pb-20 lg:px-8 lg:pt-12 lg:pb-24"
     >
       <div className="mx-auto mb-14 max-w-3xl text-center sm:mb-20">
         <p className="mb-3 text-sm font-semibold uppercase tracking-[0.22em] text-cyan-600 dark:text-cyan-400">

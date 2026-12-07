@@ -32,7 +32,7 @@ export default function Skills() {
   return (
     <section
       id="skills"
-      className="bg-[var(--page-bg)] px-5 py-20 text-[var(--text)] transition-colors duration-300 sm:px-8 sm:py-24 lg:px-12"
+      className="bg-[var(--page-bg)] px-5 pt-14 pb-6 text-[var(--text)] transition-colors duration-300 sm:px-8 sm:pt-16 sm:pb-8 lg:px-12"
     >
       <div className="mx-auto max-w-7xl">
         <div className="mb-12 text-center sm:mb-16">

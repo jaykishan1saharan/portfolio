@@ -8,7 +8,7 @@ export default function SectionDivider() {
   return (
     <div
       aria-hidden="true"
-      className="relative flex items-center justify-center overflow-hidden bg-[var(--page-bg)] py-10"
+      className="relative flex items-center justify-center overflow-hidden bg-[var(--page-bg)] py-1"
     >
       <div className="h-px w-1/3 bg-gradient-to-r from-transparent via-cyan-500/40 to-transparent" />
 

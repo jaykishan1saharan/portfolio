@@ -70,7 +70,7 @@ export default function About() {
   return (
     <section
       id="about"
-      className="bg-[var(--page-bg)] px-5 py-20 text-[var(--text)] transition-colors duration-300 sm:px-8 sm:py-24 lg:px-12 lg:py-28"
+      className="bg-[var(--page-bg)] px-5 pt-14 pb-12 text-[var(--text)] transition-colors duration-300 sm:px-8 sm:pt-16 sm:pb-14 lg:px-12 lg:pt-20 lg:pb-16"
     >
       <div className="mx-auto max-w-7xl">
         <motion.header
@@ -78,7 +78,7 @@ export default function About() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.45 }}
-          className="mx-auto mb-14 max-w-3xl text-center sm:mb-20"
+          className="mx-auto mb-10 max-w-3xl text-center sm:mb-20"
         >
           <p className="mb-3 text-sm font-semibold uppercase tracking-[0.22em] text-cyan-600 dark:text-cyan-400">
             A little about me
@@ -222,7 +222,7 @@ export default function About() {
           </div>
         </div>
 
-        <div className="mt-20 lg:mt-28">
+        <div className="mt-14 lg:mt-20">
           <div className="mb-9 text-center">
             <p className="text-sm font-semibold uppercase tracking-[0.2em] text-cyan-600 dark:text-cyan-400">
               What I work with
